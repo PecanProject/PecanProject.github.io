@@ -1,23 +1,13 @@
 import React, { useRef } from "react";
 import { flushSync } from "react-dom";
 import { useColorMode } from "@docusaurus/theme-common";
-import useBaseUrl from "@docusaurus/useBaseUrl";
 import ColorModeToggle from "@theme-original/ColorModeToggle";
-
-// Kenney’s "click-003" from Interface Sounds (CC0).
-let clickAudio;
-function playClick(url) {
-  clickAudio ??= new Audio(url);
-  clickAudio.currentTime = 0;
-  clickAudio.play().catch(() => {}); // Playback may be blocked by the browser.
-}
 
 let activeReveal;
 
 export default function ThemeToggle({ className, onChange, ...props }) {
   const { colorMode } = useColorMode();
   const controls = useRef(null);
-  const clickUrl = useBaseUrl("/audio/click-003.mp3");
 
   async function changeMode() {
     const root = document.documentElement;
@@ -27,7 +17,6 @@ export default function ThemeToggle({ className, onChange, ...props }) {
       onChange(next === system ? null : next);
     }
 
-    playClick(clickUrl);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!document.startViewTransition || reducedMotion) {
       toggle();
