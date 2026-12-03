@@ -16,6 +16,7 @@ module.exports = {
   organizationName: "PecanProject", // Usually your GitHub org/user name.
   projectName: "PecanProject.github.io", // Usually your repo name.
   themeConfig: {
+    colorMode: { respectPrefersColorScheme: true },
     navbar: {
       title: "PEcAn",
       logo: {
