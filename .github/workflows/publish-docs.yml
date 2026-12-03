@@ -126,6 +126,7 @@ jobs:
 
   deploy-production:
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+    concurrency: publish-production
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -133,6 +134,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Download build artifact
         uses: actions/download-artifact@v4
@@ -146,3 +149,37 @@ jobs:
           branch: gh-pages
           folder: site
           clean: true
+          # The previous project-site index may still reference these bundles.
+          clean-exclude: ${{ github.repository == 'PecanProject/PecanProject.github.io' && '/assets/***' || '' }}
+
+      - name: Prepare the package documentation landing page
+        if: github.repository == 'PecanProject/PecanProject.github.io'
+        run: |
+          bash .github/scripts/wait-for-pages.sh https://pecanproject.org/ site/index.html
+          mkdir package-landing
+          cp site/package-documentation/index.html package-landing/index.html
+
+      - name: Publish the Docusaurus page at the project-site root
+        if: github.repository == 'PecanProject/PecanProject.github.io'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          repository-name: PecanProject/package-documentation
+          token: ${{ secrets.PACKAGE_DOCUMENTATION_TOKEN }}
+          branch: main
+          folder: package-landing
+          # renderpkgdown publishes the version directories on the same branch.
+          clean: false
+          force: false
+
+      - name: Verify the project site serves the published page
+        if: github.repository == 'PecanProject/PecanProject.github.io'
+        run: bash .github/scripts/wait-for-pages.sh https://pecanproject.org/package-documentation/ package-landing/index.html
+
+      - name: Remove bundles from previous website builds
+        if: github.repository == 'PecanProject/PecanProject.github.io'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: site/assets
+          target-folder: assets
+          force: false

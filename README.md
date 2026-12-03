@@ -78,6 +78,19 @@ yarn build
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
 
+### Publishing the package documentation chooser
+
+GitHub Pages serves direct requests for `/package-documentation/` from the root of
+`PecanProject/package-documentation` on `main`. The production website workflow
+publishes the generated `build/package-documentation/index.html` there so that
+reloads and bookmarks load the same Docusaurus page as the website menu.
+The `renderpkgdown` workflow in `PecanProject/pecan` owns the version directories.
+
+Before the first production deployment, configure the website Actions secret
+`PACKAGE_DOCUMENTATION_TOKEN` with Contents write access to
+`PecanProject/package-documentation`. The workflow checks the published page
+before removing the previous website bundles.
+
 ## Contributing
 
 This describes how to add or modify the Website's content.
