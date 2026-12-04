@@ -78,6 +78,24 @@ yarn build
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
 
+### Building the package documentation landing page
+
+GitHub Pages serves `/package-documentation/` from the separate package documentation
+repository. The website menu opens that project directly. Its landing page uses
+the website's Docusaurus theme and lists the published directories containing an
+`index.html`. The `renderpkgdown` workflow in `PecanProject/pecan` builds the
+page after staging each version and publishes its HTML and assets together.
+
+To build the chooser locally, point the build at a package documentation checkout:
+
+```sh
+PACKAGE_DOCS_DIR=../package-documentation npm run build:package-docs -- --out-dir build/package-documentation
+```
+
+Run the normal website build first. Serve `build/` at the site root and mount the
+version directories from the package documentation checkout under
+`/package-documentation/` to follow links into pkgdown.
+
 ## Contributing
 
 This describes how to add or modify the Website's content.

@@ -32,7 +32,8 @@ module.exports = {
               to: "/documentation/", label: "Documentation",
             },
             {
-              to: "/package-documentation/", label: "Package Documentation",
+              to: "pathname:///package-documentation/", label: "Package Documentation",
+              target: "_self", autoAddBaseUrl: false,
             },
             {
               to: "/tutorials/", label: "Tutorials",

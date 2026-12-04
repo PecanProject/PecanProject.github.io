@@ -1,0 +1,37 @@
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+
+export function VersionLinks({ channel, children }) {
+  const { siteConfig: { customFields: { versions } } } = useDocusaurusContext();
+  const matches = channel
+    ? versions.filter(version => version === channel)
+    : versions.filter(version => version !== 'develop' && version !== 'latest');
+
+  if (!matches.length) return <p>No documentation published yet.</p>;
+  return (
+    <ul>
+      {matches.map(version => (
+        <li key={version}>
+          <a href={`./${encodeURIComponent(version)}/`} target="_blank" rel="noopener noreferrer">
+            {children ?? version}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+# Package Documentation
+
+Please select the package documentation version that matches your version of PEcAn.
+
+## Working Draft
+
+<VersionLinks channel="develop">Package documentation consistent with unreleased code (`develop` branch)</VersionLinks>
+
+## Latest Release
+
+<VersionLinks channel="latest">Package documentation consistent with latest release (`main` branch)</VersionLinks>
+
+## Releases by tag
+
+<VersionLinks />
