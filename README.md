@@ -3,7 +3,7 @@
 This repository contains the contents of the PEcAn Project website.
 
 This README is written for members of the PEcAn Project community who wish to add content to or otherwise modify the website.
-The website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
+The website is built using [Docusaurus 3](https://docusaurus.io/), a modern static website generator.
 The [Docusaurus Documentation](https://docusaurus.io/docs) provides details on maintaining the website; this README is not intended to replace the Docusaurus documentation.
 Rather, it is intended to provide a brief introduction to common tasks as well as project specific information.
 
@@ -48,15 +48,13 @@ This site was created by Eshan Tripathi with mentorship from Prakher Prashank as
 
 This section will help one to setup the project for local development.
 
-### Requirements
+### Prerequisites
 
-- Node version >= 12.13.0
-- npm
-
-This project has been built using [Docusaurus 2](https://docusaurus.io/), which requires Node version >=12.13.0, you can check this using `node -v`. [Install node](https://nodejs.org/en/download/).
-Make sure npm is installed. npm is included with Node.js.
+Use Node.js 26 LTS with its bundled npm for local development. Docusaurus 3.10.2 requires Node.js 20 or newer. To reproduce the CI build, use Node.js 20.20.2 and npm 10.8.2. [Download Node.js](https://nodejs.org/en/download/) · [Website build workflow](.github/workflows/publish-docs.yml)
 
 ### Installation
+
+From the repository root, install the dependencies recorded in `package-lock.json` using the same command as CI.
 
 ```console
 npm ci
@@ -91,9 +89,9 @@ First time contributors are welcome. Contributions can be very simple, make sure
 
 Changes to `package-lock.json` should only be committed when:
 
-- Adding a new dependency: Installing a new package will modify these lock files to ensure the exact version is documented.
-- Updating an existing dependency: Running an update for a package will adjust these files to reflect the new versions.
-- Removing a dependency: Uninstalling a package will update these files to remove the reference to the dependency.
+- Adding a new dependency: Installing a new package will modify the lockfile to ensure the exact version is documented.
+- Updating an existing dependency: Running an update for a package will adjust the lockfile to reflect the new versions.
+- Removing a dependency: Uninstalling a package will update the lockfile to remove the reference to the dependency.
 
 ### Content File Formats
 
