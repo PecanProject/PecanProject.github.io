@@ -3,7 +3,7 @@
 This repository contains the contents of the PEcAn Project website.
 
 This README is written for members of the PEcAn Project community who wish to add content to or otherwise modify the website.
-The website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
+The website is built using [Docusaurus 3](https://docusaurus.io/), a modern static website generator.
 The [Docusaurus Documentation](https://docusaurus.io/docs) provides details on maintaining the website; this README is not intended to replace the Docusaurus documentation.
 Rather, it is intended to provide a brief introduction to common tasks as well as project specific information.
 
@@ -48,24 +48,24 @@ This site was created by Eshan Tripathi with mentorship from Prakher Prashank as
 
 This section will help one to setup the project for local development.
 
-### Requirements
+### Prerequisites
 
-- Node version >= 12.13.0
-- yarn
-
-This project has been built using [Docusaurus 2](https://docusaurus.io/), which requires Node version >=12.13.0, you can check this using `node -v`. [Install node](https://nodejs.org/en/download/).
-Make sure yarn is installed. [Install yarn](https://classic.yarnpkg.com/en/docs/install/#debian-stable).
+Use Node.js 26 LTS with its bundled npm for local development. Docusaurus 3.10.2 requires Node.js 20 or newer. To reproduce the CI build, use Node.js 20.20.2 and npm 10.8.2. [Download Node.js](https://nodejs.org/en/download/) · [Website build workflow](.github/workflows/publish-docs.yml)
 
 ### Installation
 
+From the repository root, install the dependencies recorded in `package-lock.json` using the same command as CI.
+
 ```console
-yarn install
+npm ci
 ```
+
+If you prefer Yarn, use Yarn Classic 1.22.22 and run `yarn install --frozen-lockfile` to install from `yarn.lock`. Use `yarn start` for local development and `yarn build` for the production build. [Yarn Classic install reference](https://classic.yarnpkg.com/en/docs/cli/install/)
 
 ### Local Development
 
 ```console
-yarn start
+npm start
 ```
 
 This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
@@ -73,7 +73,7 @@ This command starts a local development server and opens up a browser window. Mo
 ### Build
 
 ```console
-yarn build
+npm run build
 ```
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
