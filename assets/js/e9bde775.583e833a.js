@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkmy_website=globalThis.webpackChunkmy_website||[]).push([[1667],{521(e,s,t){t.r(s),t.d(s,{default:()=>i});t(6540);var b=t(6347),u=t(6025),a=t(4848);const i=function(){return(0,a.jsx)(b.rd,{to:(0,u.Ay)("/blog/")})}}}]);
