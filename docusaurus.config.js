@@ -6,7 +6,7 @@ module.exports = {
   url: "https://pecanproject.github.io",
   baseUrl: process.env.BASE_URL || "/",
   trailingSlash: true,
-  onBrokenLinks: "ignore",
+  onBrokenLinks: "throw",
   markdown: {
     hooks: {
       onBrokenMarkdownLinks: "warn",

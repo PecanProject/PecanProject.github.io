@@ -68,6 +68,11 @@ npm start
 
 This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
 
+Run `npm run lint` to check static JSX `href` and `to` values in `src/`.
+Use `/gsoc/` for an internal page and place any query or fragment after the
+trailing slash, as in `/gsoc/#background`. Avoid whitespace around URLs.
+Run `npm run test:links` to test the rule.
+
 ### Build
 
 ```console
@@ -75,6 +80,8 @@ npm run build
 ```
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
+The build fails when Docusaurus detects a broken internal link. Prefer
+`<Link to="/gsoc/">` for site navigation so Docusaurus can check the destination.
 
 ## Contributing
 
