@@ -3,6 +3,8 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
+    "lint": "eslint src",
+    "test:links": "node --test eslint-rules/no-bad-internal-links.test.js",
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
     "build": "docusaurus build",
@@ -22,7 +24,7 @@
     "@svgr/webpack": "^8.1.0",
     "clsx": "^1.1.1",
     "file-loader": "^6.2.0",
-    "node": "^22.7.0",
+    "node": "^22.24.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-twitter-widgets": "^1.11.0",
@@ -39,5 +41,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0"
   }
 }
