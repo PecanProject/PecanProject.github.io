@@ -1,6 +1,5 @@
 import React from "react";
 import clsx from "clsx";
-import { Link } from "react-router-dom";
 import projectAlumni from "../../static/utils/projectAlumni";
 import styles from "../components/people.module.css";
 import Layout from "@theme/Layout";
@@ -24,7 +23,7 @@ const PeopleCard = (props) => {
             alignItems: "center",
           }}
         >
-          <img src={props.img} alt="Image alt text" title="Logo Title Text 1" />
+          <img src={props.img} alt={props.name} />
         </div>
         <div
           className="card__footer"
@@ -35,20 +34,18 @@ const PeopleCard = (props) => {
           }}
         >
           <small className="avatar__subtitle">{props.profession}</small>
-          <Link
-            to="#"
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-            onClick={(e) => {
-              window.location = `mailto:${props.email}`;
-              e.preventDefault();
-            }}
-          >
-            {props.email}
-          </Link>
+          {props.email && (
+            <a
+              href={`mailto:${props.email}`}
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              {props.email}
+            </a>
+          )}
         </div>
       </div>
     </div>
