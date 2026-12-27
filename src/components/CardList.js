@@ -1,6 +1,5 @@
 import React from "react";
 import clsx from "clsx";
-import { Link } from "react-router-dom";
 import contributors from "../../static/utils/contributors";
 import styles from "./people.module.css";
 const PeopleCard = (props) => {
@@ -26,8 +25,7 @@ const PeopleCard = (props) => {
           <img
             src={props.img}
             className="cardImage"
-            alt="Image alt text"
-            title="Logo Title Text"
+            alt={props.name}
             style={{
               maxWidth: "250px",
               maxHeight: "250px",
@@ -46,20 +44,18 @@ const PeopleCard = (props) => {
           }}
         >
           <small className="avatar__subtitle">{props.profession}</small>
-          <Link
-            to="#"
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-            onClick={(e) => {
-              window.location = `mailto:${props.email}`;
-              e.preventDefault();
-            }}
-          >
-            {props.email}
-          </Link>
+          {props.email && (
+            <a
+              href={`mailto:${props.email}`}
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              {props.email}
+            </a>
+          )}
         </div>
       </div>
     </div>
